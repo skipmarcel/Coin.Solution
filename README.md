@@ -19,6 +19,15 @@ dotnet test                            # 9 MSTest tests
 
 Interactive API docs: **http://localhost:5253/scalar**
 
+**With Docker:**
+
+```bash
+docker build -f src/Coin.Api/Dockerfile -t coin-api .
+docker run --rm -p 5253:8080 -e ApiDocs__Enabled=true coin-api
+```
+
+In the [live Bakery demo](https://github.com/skipmarcel/Bakery.Solution#deployment), Coin runs on Azure Container Apps as an **internal-only** service: Bakery can call it, but the internet can't. Merges to `main` publish a new image to GitHub Container Registry via GitHub Actions.
+
 ## API
 
 | Method | Route | Description |
@@ -63,7 +72,7 @@ tests/
 
 ## Tech
 
-C# 14 · .NET 10 · ASP.NET Core minimal APIs · OpenAPI + Scalar · MSTest 4
+C# 14 · .NET 10 · ASP.NET Core minimal APIs · OpenAPI + Scalar · MSTest 4 · Docker · GitHub Actions · Azure Container Apps
 
 ## Author
 
