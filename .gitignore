@@ -1,2 +1,11 @@
-bin 
-obj
+bin/
+obj/
+.vs/
+.idea/
+*.user
+TestResults/
+
+# Local SQLite database files
+*.db
+*.db-shm
+*.db-wal
