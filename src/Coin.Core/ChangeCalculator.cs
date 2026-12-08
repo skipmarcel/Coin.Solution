@@ -47,7 +47,7 @@ public class ChangeCalculator(IReadOnlyList<Denomination> denominations)
 
         if (tenderedCents < dueCents)
             throw new ArgumentException(
-                $"Amount tendered ({amountTendered:C}) is less than the amount due ({amountDue:C}).", nameof(amountTendered));
+                $"Amount tendered (${amountTendered:0.00}) is less than the amount due (${amountDue:0.00}).", nameof(amountTendered));
 
         return MakeChange(tenderedCents - dueCents);
     }

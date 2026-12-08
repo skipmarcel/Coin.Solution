@@ -35,7 +35,9 @@ app.MapPost("/api/change", (ChangeRequest request, ChangeCalculator calculator) 
         catch (ArgumentException ex) // includes ArgumentOutOfRangeException
         {
             // Business-rule failure (e.g. underpayment): 400 with a readable message.
-            return Results.Problem(title: "Invalid request", detail: ex.Message, statusCode: StatusCodes.Status400BadRequest);
+            // ArgumentException appends " (Parameter 'x')", which is useful in logs but noise for clients.
+            var detail = ex.ParamName is null ? ex.Message : ex.Message.Replace($" (Parameter '{ex.ParamName}')", "");
+            return Results.Problem(title: "Invalid request", detail: detail, statusCode: StatusCodes.Status400BadRequest);
         }
     })
     .WithName("MakeChange")
